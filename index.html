@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Surprise for You 💕</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(to right, #ffdde1, #ee9ca7);
+      text-align: center;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+    .slide {
+      display: none;
+      padding: 50px;
+    }
+    .active {
+      display: block;
+    }
+    h1 {
+      color: #ff4081;
+    }
+    img {
+      border-radius: 20px;
+      width: 300px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+    .buttons {
+      margin-top: 20px;
+    }
+    button {
+      background: #ff4081;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 5px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1em;
+    }
+    button:hover {
+      background: #e91e63;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide active">
+    <h1>Hi, My Love 💕</h1>
+    <p>You are the most special person in my life.</p>
+  </div>
+
+  <div class="slide">
+    <h1>✨ Magical Moments ✨</h1>
+    <p>Every day with you feels magical.</p>
+    <img src="photo1.jpg" alt="Us together">
+  </div>
+
+  <div class="slide">
+    <h1>Surprise! 🎉</h1>
+    <p>This little website is just for you 💖</p>
+    <img src="photo2.jpg" alt="Cute photo">
+  </div>
+
+  <div class="buttons">
+    <button onclick="prevSlide()">⬅️ Back</button>
+    <button onclick="nextSlide()">Next ➡️</button>
+  </div>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.remove('active');
+        if (i === index) slide.classList.add('active');
+      });
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+      showSlide(currentSlide);
+    }
+  </script>
+</body>
+</html>
